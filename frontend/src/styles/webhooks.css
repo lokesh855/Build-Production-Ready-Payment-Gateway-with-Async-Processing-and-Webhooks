@@ -1,0 +1,113 @@
+/* Webhook Configuration Page */
+
+[data-test-id="webhook-config"] {
+  padding: 24px;
+  background: #f9fafb;
+}
+
+[data-test-id="webhook-config"] h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+[data-test-id="webhook-config-form"] {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  max-width: 600px;
+  margin-bottom: 32px;
+}
+
+[data-test-id="webhook-config-form"] > div {
+  margin-bottom: 16px;
+}
+
+[data-test-id="webhook-config-form"] label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+[data-test-id="webhook-url-input"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+[data-test-id="webhook-secret"] {
+  font-family: monospace;
+  background: #f3f4f6;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+[data-test-id="regenerate-secret-button"] {
+  margin-left: 12px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: none;
+  background: #e5e7eb;
+  cursor: pointer;
+}
+
+[data-test-id="save-webhook-button"],
+[data-test-id="test-webhook-button"] {
+  margin-right: 12px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+[data-test-id="save-webhook-button"] {
+  background: #2563eb;
+  color: white;
+}
+
+[data-test-id="test-webhook-button"] {
+  background: #10b981;
+  color: white;
+}
+
+/* Webhook Logs Table */
+
+[data-test-id="webhook-logs-table"] {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+[data-test-id="webhook-logs-table"] th,
+[data-test-id="webhook-logs-table"] td {
+  padding: 12px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+[data-test-id="webhook-logs-table"] th {
+  background: #f3f4f6;
+  text-align: left;
+  font-weight: 600;
+}
+
+[data-test-id="retry-webhook-button"] {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: none;
+  background: #f59e0b;
+  color: white;
+  cursor: pointer;
+}

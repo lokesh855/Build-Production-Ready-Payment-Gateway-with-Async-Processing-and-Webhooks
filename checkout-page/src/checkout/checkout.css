@@ -1,0 +1,205 @@
+/* =========================
+   Global Reset
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f4f7ff, #eef2ff);
+}
+
+/* =========================
+   Checkout Container
+========================= */
+.checkout-container {
+  max-width: 420px;
+  margin: 40px auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   Order Summary
+========================= */
+.order-summary {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.order-summary h2 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #111827;
+}
+
+.order-summary div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+/* =========================
+   Payment Methods
+========================= */
+.methods {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.methods button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.methods button:hover {
+  background: #eef2ff;
+  border-color: #6366f1;
+  color: #4f46e5;
+}
+
+/* =========================
+   Forms
+========================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* =========================
+   Pay Button
+========================= */
+button[type="submit"],
+.methods button,
+[data-test-id="retry-button"] {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+}
+
+/* =========================
+   Processing State
+========================= */
+[data-test-id="processing-state"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+  color: #374151;
+}
+
+/* Spinner */
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #e5e7eb;
+  border-top: 4px solid #6366f1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   Success State
+========================= */
+[data-test-id="success-state"] {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+[data-test-id="success-state"] h2 {
+  color: #16a34a;
+  margin-bottom: 8px;
+}
+
+[data-test-id="payment-id"] {
+  display: block;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+/* =========================
+   Error State
+========================= */
+[data-test-id="error-state"] {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+[data-test-id="error-state"] h2 {
+  color: #dc2626;
+  margin-bottom: 8px;
+}
+
+[data-test-id="error-message"] {
+  display: block;
+  margin-bottom: 14px;
+  color: #374151;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 480px) {
+  .checkout-container {
+    margin: 20px;
+    padding: 18px;
+  }
+
+  .methods {
+    flex-direction: column;
+  }
+
+  button {
+    font-size: 0.95rem;
+  }
+}

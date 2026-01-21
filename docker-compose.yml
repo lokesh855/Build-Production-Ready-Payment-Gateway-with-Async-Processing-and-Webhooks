@@ -1,0 +1,133 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: pg_gateway
+    environment:
+      POSTGRES_DB: payment_gateway
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: lokesh@123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d payment_gateway"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_gateway
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gateway_api
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: payment_gateway
+      DB_USER: postgres
+      DB_PASSWORD: lokesh@123
+      DB_DIALECT: postgres
+      REDIS_URL: redis://redis:6379
+      TEST_MERCHANT_EMAIL: test@example.com
+      TEST_API_KEY: key_test_abc123
+      TEST_API_SECRET: secret_test_xyz789
+      UPI_SUCCESS_RATE: 0.90
+      CARD_SUCCESS_RATE: 0.95
+      PROCESSING_DELAY_MIN: 5000
+      PROCESSING_DELAY_MAX: 10000
+      TEST_MODE: false
+      TEST_PAYMENT_SUCCESS: true
+      TEST_PROCESSING_DELAY: 1000
+      WEBHOOK_RETRY_INTERVALS_TEST: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.worker
+    container_name: gateway_worker
+    environment:
+      PORT: 8000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: payment_gateway
+      DB_USER: postgres
+      DB_PASSWORD: lokesh@123
+      DB_DIALECT: postgres
+      REDIS_URL: redis://redis:6379
+      TEST_MERCHANT_EMAIL: test@example.com
+      TEST_API_KEY: key_test_abc123
+      TEST_API_SECRET: secret_test_xyz789
+      UPI_SUCCESS_RATE: 0.90
+      CARD_SUCCESS_RATE: 0.95
+      PROCESSING_DELAY_MIN: 5000
+      PROCESSING_DELAY_MAX: 10000
+      TEST_MODE: false
+      TEST_PAYMENT_SUCCESS: true
+      TEST_PROCESSING_DELAY: 1000
+      WEBHOOK_RETRY_INTERVALS_TEST: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: gateway_dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_BACKEND_URL: http://localhost:8000/api
+    depends_on:
+      api:
+        condition: service_healthy
+
+  checkout:
+    build:
+      context: ./checkout-page
+      dockerfile: Dockerfile
+    container_name: gateway_checkout
+    ports:
+      - "3001:3001"
+    environment:
+      VITE_BACKEND_URL: http://localhost:8000/api
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pg_data:
+  redis_data:

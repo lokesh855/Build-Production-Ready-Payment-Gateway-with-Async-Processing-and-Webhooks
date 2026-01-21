@@ -1,0 +1,50 @@
+/* API Documentation Page */
+
+[data-test-id="api-docs"] {
+  padding: 24px;
+  background: #f9fafb;
+}
+
+[data-test-id="api-docs"] h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+[data-test-id="api-docs"] section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+[data-test-id="api-docs"] h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+[data-test-id="api-docs"] pre {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+
+[data-test-id="api-docs"] code {
+  font-family: "JetBrains Mono", monospace;
+  line-height: 1.5;
+}
+
+/* Optional: improve scroll bar */
+[data-test-id="api-docs"] pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+[data-test-id="api-docs"] pre::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
